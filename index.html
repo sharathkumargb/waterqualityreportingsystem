@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b7890" />
+  <title>AquaReport | Water Quality Reporting System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">💧</div>
+        <div><strong>AquaReport</strong><small>WATER INTELLIGENCE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="reports"><span>◫</span> Water reports</button>
+        <button class="nav-link" data-page="complaints"><span>⚑</span> Public complaints</button>
+        <button class="nav-link" data-page="standards"><span>◎</span> Quality standards</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Clean water matters.</strong>
+          <p>Record observations, share concerns and support safer communities.</p>
+        </div>
+        <div class="profile"><div class="avatar">AR</div><div><strong>Project workspace</strong><small>Local demo mode</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="system-status"><i></i> System operational</span>
+          <button class="language-btn" id="languageBtn">ಕನ್ನಡ / EN</button>
+          <button class="primary-btn small" id="quickAdd">＋ New report</button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="welcome-row">
+          <div><div class="eyebrow">WATER QUALITY OVERVIEW</div><h1>Good morning, <span>Water Monitor.</span></h1><p class="muted">Here’s what is happening across your monitored locations.</p></div>
+          <div class="date-chip" id="todayDate">📅 Today</div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total water reports</span><span class="metric-icon blue">◫</span></div><strong id="totalReports">0</strong><small class="positive">↗ Recorded reports</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Safe samples</span><span class="metric-icon green">✓</span></div><strong id="safeReports">0</strong><small class="positive">Within demo screening limits</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Needs attention</span><span class="metric-icon amber">⚠</span></div><strong id="attentionReports">0</strong><small class="warning-text">Review flagged readings</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Open complaints</span><span class="metric-icon violet">⚑</span></div><strong id="openComplaints">0</strong><small class="muted">Awaiting action</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h2>Water quality trend</h2><p class="muted">Recent sample pH readings</p></div><span class="legend"><i></i> pH level</span></div>
+            <div class="chart-wrap"><canvas id="trendChart" height="210"></canvas></div>
+            <div class="chart-foot"><span>Screening reference range: 6.5–8.5</span><span id="chartCount">Recent samples</span></div>
+          </article>
+          <article class="panel status-panel">
+            <div class="panel-heading"><div><h2>Sample status</h2><p class="muted">Current report distribution</p></div><span class="subtle-icon">◉</span></div>
+            <div class="donut-wrap"><div class="donut" id="statusDonut"><div><strong id="statusPercent">0%</strong><small>Screened safe</small></div></div></div>
+            <div class="status-legend"><div><i class="dot green-bg"></i> Within screening range <strong id="legendSafe">0</strong></div><div><i class="dot amber-bg"></i> Needs review <strong id="legendReview">0</strong></div><div><i class="dot red-bg"></i> Outside range <strong id="legendUnsafe">0</strong></div></div>
+          </article>
+        </div>
+
+        <article class="panel table-panel">
+          <div class="panel-heading"><div><h2>Latest water reports</h2><p class="muted">Recently added monitoring records</p></div><button class="text-btn" data-goto="reports">View all reports →</button></div>
+          <div class="table-scroll"><table><thead><tr><th>REPORT ID</th><th>LOCATION</th><th>SOURCE</th><th>pH</th><th>TDS</th><th>SCREENING</th><th>DATE</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+        </article>
+        <div class="disclaimer">ⓘ Demo screening only. This dashboard does not certify drinking-water safety. Confirm results through a qualified laboratory.</div>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="page-heading"><div><div class="eyebrow">MONITORING DATABASE</div><h1>Water quality reports</h1><p class="muted">Create and manage water sample observations.</p></div><button class="primary-btn" id="addReportBtn">＋ Add water report</button></div>
+        <div class="toolbar"><input id="reportSearch" placeholder="⌕  Search ID, location or source..." /><select id="statusFilter"><option value="all">All screening statuses</option><option value="Safe">Within range</option><option value="Review">Needs review</option><option value="Unsafe">Outside range</option></select><button class="outline-btn" id="exportCsv">↓ Export CSV</button></div>
+        <article class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>REPORT ID</th><th>LOCATION</th><th>SOURCE</th><th>pH</th><th>TDS (mg/L)</th><th>TURBIDITY</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="reportsTable"></tbody></table></div><div class="empty-state" id="reportsEmpty" hidden>No reports found. Add your first water sample report.</div></article>
+      </section>
+
+      <section class="page" id="complaintsPage">
+        <div class="page-heading"><div><div class="eyebrow">COMMUNITY FEEDBACK</div><h1>Public complaints</h1><p class="muted">Track reported water supply concerns and follow-up actions.</p></div><button class="primary-btn" id="addComplaintBtn">＋ Register complaint</button></div>
+        <div class="metric-grid compact"><article class="metric-card"><div class="metric-top"><span>Total complaints</span><span class="metric-icon blue">⚑</span></div><strong id="complaintTotal">0</strong></article><article class="metric-card"><div class="metric-top"><span>Pending</span><span class="metric-icon amber">◷</span></div><strong id="complaintPending">0</strong></article><article class="metric-card"><div class="metric-top"><span>Resolved</span><span class="metric-icon green">✓</span></div><strong id="complaintResolved">0</strong></article></div>
+        <article class="panel table-panel"><div class="panel-heading"><div><h2>Complaint register</h2><p class="muted">Update status as action is taken.</p></div></div><div class="table-scroll"><table><thead><tr><th>COMPLAINT ID</th><th>NAME</th><th>LOCATION</th><th>ISSUE</th><th>DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="complaintsTable"></tbody></table></div><div class="empty-state" id="complaintsEmpty" hidden>No complaints registered yet.</div></article>
+      </section>
+
+      <section class="page" id="standardsPage">
+        <div class="page-heading"><div><div class="eyebrow">REFERENCE LIBRARY</div><h1>Water quality standards</h1><p class="muted">Selected reference values for drinking-water screening in India.</p></div><span class="standard-tag">INDIA · BIS IS 10500</span></div>
+        <div class="notice"><strong>Important:</strong> These are selected reference values, not a complete water-safety test. A result within these parameters does not prove water is safe. Microbiological and other chemical tests are essential.</div>
+        <article class="panel standards-panel"><div class="panel-heading"><div><h2>Selected parameters</h2><p class="muted">Acceptable limits shown for learning and preliminary screening.</p></div></div><div class="table-scroll"><table><thead><tr><th>PARAMETER</th><th>UNIT</th><th>REFERENCE VALUE</th><th>WHY IT MATTERS</th></tr></thead><tbody>
+          <tr><td><strong>pH</strong></td><td>pH units</td><td>6.5–8.5</td><td>Indicates acidity or alkalinity.</td></tr>
+          <tr><td><strong>Total dissolved solids (TDS)</strong></td><td>mg/L</td><td>500</td><td>Measures dissolved substances.</td></tr>
+          <tr><td><strong>Turbidity</strong></td><td>NTU</td><td>1</td><td>Indicates cloudiness from suspended particles.</td></tr>
+          <tr><td><strong>Total hardness</strong></td><td>mg/L as CaCO₃</td><td>200</td><td>Relates mainly to calcium and magnesium.</td></tr>
+          <tr><td><strong>Chloride</strong></td><td>mg/L</td><td>250</td><td>High levels can affect taste and corrosion.</td></tr>
+          <tr><td><strong>Fluoride</strong></td><td>mg/L</td><td>1.0</td><td>Requires controlled concentration.</td></tr>
+          <tr><td><strong>Nitrate</strong></td><td>mg/L</td><td>45</td><td>Can enter water from multiple sources.</td></tr>
+          <tr><td><strong>Arsenic</strong></td><td>mg/L</td><td>0.01</td><td>Needs laboratory chemical analysis.</td></tr>
+          <tr><td><strong>E. coli / thermotolerant coliform</strong></td><td>Per 100 mL</td><td>Not detectable</td><td>Indicates possible faecal contamination.</td></tr>
+        </tbody></table></div></article>
+        <p class="source-note">Reference: BIS IS 10500:2012 and amendments. Verify the current applicable standard and full test requirements with BIS / an accredited laboratory before operational use.</p>
+      </section>
+      <footer>© 2026 AquaReport · Water Quality Reporting System <span>Built for learning and community awareness</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">SAMPLE RECORD</div><h2 id="reportModalTitle">Add water report</h2></div><button class="close-btn" data-close="reportModal">×</button></div>
+      <form id="reportForm">
+        <input type="hidden" id="editReportId" />
+        <div class="form-grid">
+          <label>Location / village<input id="rLocation" required placeholder="e.g. Chitradurga, Ward 4" /></label>
+          <label>Water source<select id="rSource"><option>Borewell</option><option>Tap water</option><option>Open well</option><option>Lake / pond</option><option>River</option><option>Other</option></select></label>
+          <label>Sample date<input id="rDate" type="date" required /></label>
+          <label>Collected by<input id="rCollector" placeholder="Name / organization" /></label>
+          <label>pH value<input id="rPh" type="number" min="0" max="14" step="0.1" required placeholder="e.g. 7.2" /></label>
+          <label>TDS (mg/L)<input id="rTds" type="number" min="0" step="1" required placeholder="e.g. 320" /></label>
+          <label>Turbidity (NTU)<input id="rTurbidity" type="number" min="0" step="0.1" required placeholder="e.g. 0.8" /></label>
+          <label>Total hardness (mg/L)<input id="rHardness" type="number" min="0" step="1" placeholder="Optional" /></label>
+        </div>
+        <label class="full-label">Observations / notes<textarea id="rNotes" rows="3" placeholder="Colour, odour, visible particles, testing notes..."></textarea></label>
+        <div class="form-note">Status is automatically screened using pH, TDS and turbidity only. This is not a drinking-water safety certification.</div>
+        <div class="modal-actions"><button type="button" class="outline-btn" data-close="reportModal">Cancel</button><button type="submit" class="primary-btn">Save report</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="complaintModal">
+    <div class="modal">
+      <div class="modal-head"><div><div class="eyebrow">COMMUNITY REPORT</div><h2>Register a complaint</h2></div><button class="close-btn" data-close="complaintModal">×</button></div>
+      <form id="complaintForm">
+        <div class="form-grid">
+          <label>Full name<input id="cName" required placeholder="Your name" /></label>
+          <label>Contact number<input id="cPhone" type="tel" placeholder="Optional" /></label>
+          <label class="span-two">Location / address<input id="cLocation" required placeholder="Area, village, ward..." /></label>
+          <label>Issue type<select id="cIssue"><option>Bad smell</option><option>Unusual colour</option><option>Dirty / muddy water</option><option>Supply interruption</option><option>Other concern</option></select></label>
+          <label>Date<input id="cDate" type="date" required /></label>
+        </div>
+        <label class="full-label">Complaint details<textarea id="cDetails" rows="3" required placeholder="Describe the water issue..."></textarea></label>
+        <div class="modal-actions"><button type="button" class="outline-btn" data-close="complaintModal">Cancel</button><button type="submit" class="primary-btn">Submit complaint</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
